@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escape room play day</title>
+<meta name="claude:search" content="A one-page classroom menu for a middle school game design class playing online escape rooms. Students play a warm-up room, then choose Mild, Medium or Spicy rooms, tick off the ones they finish, and see notebook questions and an exit ticket prompt. Navy, cream and red with rounded cards. A choose your own adventure game menu or choice board.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+/* Layout: navy header band, then four numbered steps down one cream column; the menu step is a 3-column tier grid. */
+:root{
+  color-scheme: light;
+  --night:#14213D; --paper:#FBF8F1; --card:#FFFDF8; --ink:#14213D; --soft:#4A5568;
+  --red:#B83A26; --green:#2A7355; --line:#E3DCCB;
+  --display:'Fredoka','Trebuchet MS',sans-serif; --body:'Nunito Sans',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.5}
+h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--night);color:var(--paper);padding:40px 0 32px}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#F2B6A8;margin:0 0 8px}
+.top h1{font-size:clamp(36px,6vw,64px);line-height:1.05}
+.top p.lede{font-size:20px;color:#C9D3E6;margin:12px 0 0;max-width:60ch}
+.trail{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:28px 0 0}
+.trail li{display:flex;align-items:center;gap:10px;background:rgba(251,248,241,.1);border-radius:999px;padding:8px 16px 8px 8px;font-weight:700;font-size:16px;color:#C9D3E6}
+.trail .n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(251,248,241,.18);font-family:var(--display)}
+.trail li.now{background:var(--paper);color:var(--night)}
+.trail li.now .n{background:var(--red);color:var(--paper)}
+.trail li.done .n{background:var(--green);color:var(--paper)}
+</style>
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Video Game Design</p>
+    <h1>Escape room play day</h1>
+    <p class="lede">Choose your own adventure. Play rooms today so you can build your own next week.</p>
+    <ol class="trail" id="trail">
+      <li data-step="1"><span class="n">1</span>Warm-up</li>
+      <li data-step="2"><span class="n">2</span>Pick your level</li>
+      <li data-step="3"><span class="n">3</span>Notebook</li>
+      <li data-step="4"><span class="n">4</span>Exit ticket</li>
+    </ol>
+  </div>
+</header>
+
+<style>
+main{padding:36px 0 64px;display:flex;flex-direction:column;gap:44px}
+.step-head{display:flex;align-items:baseline;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.step-head .num{font-family:var(--display);font-size:22px;font-weight:600;color:var(--paper);background:var(--red);border-radius:50%;width:40px;height:40px;display:grid;place-items:center;flex:none}
+.step-head h2{font-size:32px}
+.step-head p{margin:0;color:var(--soft)}
+.warm{background:var(--night);color:var(--paper);border-radius:24px;padding:32px;display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.warm h3{font-size:36px}
+.warm p{margin:8px 0 0;color:#C9D3E6;max-width:48ch}
+.warm-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;font-family:var(--display);font-weight:600;font-size:20px;text-decoration:none;border-radius:14px;padding:12px 22px;border:2px solid transparent;cursor:pointer}
+.btn-play{background:var(--red);color:var(--paper)}
+.btn-play:hover{background:#9E3020}
+.btn-ghost{background:transparent;color:var(--paper);border-color:rgba(251,248,241,.5)}
+.btn-ghost[aria-pressed="true"]{background:var(--green);border-color:var(--green)}
+</style>
+<main class="wrap">
+  <section aria-labelledby="s1">
+    <div class="step-head"><span class="num">1</span><h2 id="s1">Warm-up</h2><p>Everyone starts here.</p></div>
+    <div class="warm">
+      <div>
+        <h3>You’re locked in.</h3>
+        <p>Tutorial Escape gives you 5 minutes. Most people fail the first try. You can replay it.</p>
+      </div>
+      <div class="warm-actions">
+        <a class="btn btn-play" href="https://roomescapemaker.com/u/Andre/tutorial" target="_blank" rel="noopener">Play the warm-up</a>
+        <button class="btn btn-ghost" id="warmDone" type="button" aria-pressed="false">I played it</button>
+      </div>
+    </div>
+  </section>
+
+<style>
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:860px){.tiers{grid-template-columns:1fr}}
+.tier{background:var(--card);border:1px solid var(--line);border-top:10px solid var(--green);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.tier.medium{border-top-color:var(--night)}
+.tier.spicy{border-top-color:var(--red)}
+.tier h3{font-size:30px}
+.tier .sub{margin:-10px 0 0;color:var(--soft);font-size:16px}
+.lock{display:none;margin:0;background:#F1ECDF;border-radius:12px;padding:10px 14px;font-weight:700;font-size:16px}
+.tier.locked .lock{display:block}
+.room{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:8px}
+.room h4{font-family:var(--body);font-size:20px;font-weight:700;margin:0;line-height:1.25}
+.room .meta{margin:0;color:var(--soft);font-size:16px}
+.room-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.play{font-family:var(--display);font-weight:600;font-size:18px;text-decoration:none;background:var(--night);color:var(--paper);border-radius:12px;padding:8px 18px}
+.play:hover{background:#22345E}
+.check{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--green)}
+.tier.locked .play{background:#C9C3B4;color:#5A5648;pointer-events:none}
+.tier.locked .check{color:var(--soft);cursor:not-allowed}
+.room.finished h4::after{content:" · finished";color:var(--green);font-weight:700}
+.tally{margin:18px 0 0;font-weight:700}
+</style>
+  <section aria-labelledby="s2">
+    <div class="step-head"><span class="num">2</span><h2 id="s2">Pick your level</h2><p>Finish one Mild room to unlock Medium and Spicy. Rooms open in a new tab.</p></div>
+    <div class="tiers">
+      <div class="tier mild" data-tier="mild">
+        <h3>Mild</h3><p class="sub">Start here</p>
+        <div class="room" data-id="greeting"><h4>Greeting Card Escape</h4><p class="meta">Easy-Peasy · 5 minutes</p>
+          <div class="room-row"><a class="play" href="https://roomescapemaker.com/u/Andre/puzzlecardshop" target="_blank" rel="noopener">Play</a><label class="check"><input type="checkbox" id="c-greeting">I finished it</label></div></div>
+        <div class="room" data-id="gift"><h4>Gift Code Escape</h4><p class="meta">Easy-Peasy · no timer listed</p>
+          <div class="room-row"><a class="play" href="https://roomescapemaker.com/u/Andre/code" target="_blank" rel="noopener">Play</a><label class="check"><input type="checkbox" id="c-gift">I finished it</label></div></div>
+        <div class="room" data-id="intro"><h4>Introduction Escape</h4><p class="meta">Easy · 10 minutes</p>
+          <div class="room-row"><a class="play" href="https://roomescapemaker.com/u/Andre/welcome" target="_blank" rel="noopener">Play</a><label class="check"><input type="checkbox" id="c-intro">I finished it</label></div></div>
+      </div>
+      <div class="tier medium" data-tier="medium">
+        <h3>Medium</h3><p class="sub">Walkthroughs if you get stuck</p>
+        <p class="lock">Locked. Finish one Mild room first.</p>
+        <div class="room" data-id="pink"><h4>Pink Bedroom Escape</h4><p class="meta">Moderate · 10 minutes</p>
+          <div class="room-row"><a class="play" href="https://roomescapemaker.com/u/Andre/custom" target="_blank" rel="noopener">Play</a><label class="check"><input type="checkbox" id="c-pink">I finished it</label></div></div>
+        <div class="room" data-id="christmas"><h4>Christmas Escape</h4><p class="meta">Moderate · 30 minutes · takes the rest of class</p>
+          <div class="room-row"><a class="play" href="https://roomescapemaker.com/u/roomescapemaker/christmas" target="_blank" rel="noopener">Play</a><label class="check"><input type="checkbox" id="c-christmas">I finished it</label></div></div>
+      </div>
+      <div class="tier spicy" data-tier="spicy">
+        <h3>Spicy</h3><p class="sub">Boss level</p>
+        <p class="lock">Locked. Finish one Mild room first.</p>
+        <div class="room" data-id="advent"><h4>Advent Calendar Escape</h4><p class="meta">Not rated</p>
+          <div class="room-row"><a class="play" href="https://roomescapemaker.com/u/Andre/adventcalendar" target="_blank" rel="noopener">Play</a><label class="check"><input type="checkbox" id="c-advent">I finished it</label></div></div>
+        <div class="room" data-id="patreon"><h4>Patreon Hall Of Fame</h4><p class="meta">20 minutes · only 21% of players escape</p>
+          <div class="room-row"><a class="play" href="https://roomescapemaker.com/u/Andre/patreon" target="_blank" rel="noopener">Play</a><label class="check"><input type="checkbox" id="c-patreon">I finished it</label></div></div>
+        <div class="room" data-id="playbox"><h4>Playbox Christmas Escape</h4><p class="meta">Challenging</p>
+          <div class="room-row"><a class="play" href="https://roomescapemaker.com/u/playboxdesign/pbd020" target="_blank" rel="noopener">Play</a><label class="check"><input type="checkbox" id="c-playbox">I finished it</label></div></div>
+      </div>
+    </div>
+    <p class="tally" id="tally" aria-live="polite"></p>
+  </section>
+
+<style>
+.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:860px){.qs{grid-template-columns:1fr}}
+.q{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.q .k{margin:0 0 6px;font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--green)}
+.q h3{font-size:24px}
+.q p.t{margin:8px 0 0;color:var(--soft)}
+.stuck{margin:18px 0 0;font-weight:700}
+.ticket{background:var(--red);color:var(--paper);border-radius:24px;padding:32px}
+.ticket .frame{font-family:var(--display);font-weight:600;font-size:clamp(26px,4vw,40px);line-height:1.25;margin:0}
+.ticket p.t{margin:14px 0 0;color:#FBE3DC}
+.entry{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.entry h3{grid-column:1/-1;font-size:24px}
+.field{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:16px}
+.field.wide{grid-column:span 2}
+.field.full{grid-column:1/-1}
+@media (max-width:860px){.entry{grid-template-columns:1fr}.field.wide{grid-column:auto}}
+.field input,.field select,.field textarea{font:inherit;font-weight:400;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+.field textarea{min-height:76px;resize:vertical}
+.send-row{grid-column:1/-1;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.btn-send{background:var(--green);color:var(--paper);border:0}
+.btn-send:disabled{opacity:.6;cursor:default}
+.status{margin:0;font-weight:700}
+.ticket .entry{background:rgba(251,248,241,.12);border-color:rgba(251,248,241,.3);grid-template-columns:1fr}
+.ticket .field{color:var(--paper)}
+.ticket .btn-send{background:var(--night)}
+.ticket .status{color:var(--paper)}
+.no-save .entry{display:none}
+footer{padding:0 0 40px;color:var(--soft);font-size:15px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.reset{font:inherit;font-weight:700;background:none;border:1px solid var(--line);border-radius:10px;padding:6px 12px;color:var(--soft);cursor:pointer}
+</style>
+  <section aria-labelledby="s3">
+    <div class="step-head"><span class="num">3</span><h2 id="s3">Designer’s notebook</h2><p>Answer these for every room you play.</p></div>
+    <div class="qs">
+      <div class="q"><p class="k">Question 1</p><h3>Did you escape?</h3><p class="t">Write the room’s name and whether you got out.</p></div>
+      <div class="q"><p class="k">Question 2</p><h3>Best puzzle?</h3><p class="t">Which puzzle was the most fun to solve?</p></div>
+      <div class="q"><p class="k">Question 3</p><h3>How did it work?</h3><p class="t">What did you click, and what appeared or disappeared?</p></div>
+    </div>
+    <form class="entry" id="noteForm">
+      <h3>Add a notebook entry</h3>
+      <label class="field" for="period">Period
+        <select id="period" required><option value="">Choose</option><option>P1</option><option>P2</option><option>P3</option><option>P4</option></select></label>
+      <label class="field" for="who">First name and last initial
+        <input id="who" type="text" maxlength="40" placeholder="Sam T." required></label>
+      <label class="field" for="room">Room
+        <select id="room" required><option value="">Choose</option>
+          <option value="tutorial">Tutorial Escape</option><option value="greeting">Greeting Card Escape</option><option value="gift">Gift Code Escape</option><option value="intro">Introduction Escape</option><option value="pink">Pink Bedroom Escape</option><option value="christmas">Christmas Escape</option><option value="advent">Advent Calendar Escape</option><option value="patreon">Patreon Hall Of Fame</option><option value="playbox">Playbox Christmas Escape</option></select></label>
+      <label class="field" for="escaped">Did you escape?
+        <select id="escaped" required><option value="">Choose</option><option>Yes</option><option>No</option></select></label>
+      <label class="field wide" for="best">Best puzzle in the room
+        <textarea id="best" maxlength="400" required></textarea></label>
+      <label class="field wide" for="how">What did you click, and what appeared or disappeared?
+        <textarea id="how" maxlength="400" required></textarea></label>
+      <div class="send-row"><button class="btn btn-send" type="submit">Save this entry</button><p class="status" id="noteStatus" aria-live="polite"></p></div>
+    </form>
+    <p class="stuck">Stuck for 3 minutes? Ask a neighbor before you ask the teacher.</p>
+  </section>
+
+  <section aria-labelledby="s4">
+    <div class="step-head"><span class="num">4</span><h2 id="s4">Exit ticket</h2><p>Before the bell.</p></div>
+    <div class="ticket">
+      <p class="frame">“The player clicks ____, and ____ appears.”</p>
+      <p class="t">Write one puzzle idea for your own holiday room before you leave.</p>
+      <form class="entry" id="ticketForm">
+        <label class="field" for="idea">My puzzle idea
+          <textarea id="idea" maxlength="400" placeholder="The player clicks the snowman, and a key appears." required></textarea></label>
+        <div class="send-row"><button class="btn btn-send" type="submit">Turn in my exit ticket</button><p class="status" id="ticketStatus" aria-live="polite"></p></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>Rooms are hosted on roomescapemaker.com. Your check marks are saved on this device only.</span>
+  <button class="reset" id="reset" type="button">Clear my check marks</button>
+</footer>
+
+<script>
+(function(){
+  var KEY='escape-play-day-v1';
+  var state={warm:false,done:{}};
+  try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object'){state.warm=!!s.warm;state.done=s.done||{};}}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+
+  var warmBtn=document.getElementById('warmDone');
+  var boxes=[].slice.call(document.querySelectorAll('.room input[type=checkbox]'));
+  var tally=document.getElementById('tally');
+
+  function render(){
+    warmBtn.setAttribute('aria-pressed',state.warm?'true':'false');
+    warmBtn.textContent=state.warm?'Warm-up done':'I played it';
+    var mildDone=0,total=0;
+    boxes.forEach(function(b){
+      var room=b.closest('.room'),id=room.getAttribute('data-id'),on=!!state.done[id];
+      b.checked=on;room.classList.toggle('finished',on);
+      if(on){total++;if(room.closest('.tier').getAttribute('data-tier')==='mild')mildDone++;}
+    });
+    [].forEach.call(document.querySelectorAll('.tier'),function(t){
+      var locked=t.getAttribute('data-tier')!=='mild'&&mildDone===0;
+      t.classList.toggle('locked',locked);
+      [].forEach.call(t.querySelectorAll('.play'),function(a){
+        if(locked){a.setAttribute('aria-disabled','true');a.setAttribute('tabindex','-1');}
+        else{a.removeAttribute('aria-disabled');a.removeAttribute('tabindex');}
+      });
+      [].forEach.call(t.querySelectorAll('input'),function(i){i.disabled=locked;});
+    });
+    tally.textContent=total===0?'Rooms finished: 0. Pick a Mild room to get started.':
+      'Rooms finished: '+total+(mildDone>0?'. Medium and Spicy are unlocked.':'.');
+    var now=!state.warm?1:(total===0?2:3);
+    [].forEach.call(document.querySelectorAll('#trail li'),function(li){
+      var n=+li.getAttribute('data-step');
+      li.classList.toggle('now',n===now);
+      li.classList.toggle('done',n<now);
+    });
+  }
+
+  warmBtn.addEventListener('click',function(){state.warm=!state.warm;save();render();});
+  boxes.forEach(function(b){b.addEventListener('change',function(){
+    var id=b.closest('.room').getAttribute('data-id');
+    if(b.checked)state.done[id]=true;else delete state.done[id];
+    save();render();
+  });});
+  document.getElementById('reset').addEventListener('click',function(){state={warm:false,done:{}};save();render();});
+  render();
+
+  /* Responses go to the teacher's Google Sheet through an Apps Script web app. Paste its URL here. */
+  var ENDPOINT='';
+  if(!ENDPOINT){document.body.classList.add('no-save');return;}
+
+  var period=document.getElementById('period'),who=document.getElementById('who');
+  try{var me=JSON.parse(localStorage.getItem(KEY+'-me')||'null');if(me){period.value=me.period||'';who.value=me.name||'';}}catch(e){}
+  function rememberMe(){try{localStorage.setItem(KEY+'-me',JSON.stringify({period:period.value,name:who.value}));}catch(e){}}
+
+  function send(data,btn,status,after){
+    if(!period.value||!who.value.trim()){status.textContent='Fill in your period and name in the notebook box first.';return;}
+    btn.disabled=true;status.textContent='Saving…';
+    data.period=period.value;data.name=who.value.trim();
+    fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})
+      .then(function(){status.textContent='Saved. Nice work.';rememberMe();after();})
+      .catch(function(){status.textContent='That did not send. Check your wifi and try again.';})
+      .then(function(){btn.disabled=false;});
+  }
+
+  var noteForm=document.getElementById('noteForm');
+  noteForm.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var roomSel=document.getElementById('room'),id=roomSel.value;
+    send({type:'Notebook',room:roomSel.options[roomSel.selectedIndex].text,escaped:document.getElementById('escaped').value,
+      best:document.getElementById('best').value,how:document.getElementById('how').value,idea:''},
+      noteForm.querySelector('button'),document.getElementById('noteStatus'),function(){
+        if(id==='tutorial'){state.warm=true;}else{state.done[id]=true;}
+        save();render();
+        roomSel.value='';document.getElementById('escaped').value='';document.getElementById('best').value='';document.getElementById('how').value='';
+      });
+  });
+  var ticketForm=document.getElementById('ticketForm');
+  ticketForm.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    send({type:'Exit ticket',room:'',escaped:'',best:'',how:'',idea:document.getElementById('idea').value},
+      ticketForm.querySelector('button'),document.getElementById('ticketStatus'),function(){document.getElementById('idea').value='';});
+  });
+})();
+</script>
+</body>
+</html>
