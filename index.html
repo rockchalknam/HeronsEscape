@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Escape room play day</title>
-<meta name="claude:search" content="A one-page classroom menu for a middle school game design class playing online escape rooms. Students play a warm-up room, then choose Mild, Medium or Spicy rooms, tick off the ones they finish, and see notebook questions and an exit ticket prompt. Navy, cream and red with rounded cards. A choose your own adventure game menu or choice board.">
+<meta name="claude:search" content="A one-page classroom menu for a middle school game design class playing online escape rooms. Students play a warm-up room, then choose Mild, Medium or Spicy rooms, tick off the ones they finish, and see notebook questions and an exit ticket prompt. Dark navy with red and cream accents and rounded cards. A choose your own adventure game menu or choice board.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito+Sans:wght@400;700&display=swap">
 <style>
-/* Layout: navy header band, then four numbered steps down one cream column; the menu step is a 3-column tier grid. */
+/* Layout: one winter-night navy page; header band, then four numbered steps down one column; the menu step is a 3-column tier grid. */
 :root{
-  color-scheme: light;
-  --night:#14213D; --paper:#FBF8F1; --card:#FFFDF8; --ink:#14213D; --soft:#4A5568;
-  --red:#B83A26; --green:#2A7355; --line:#E3DCCB;
+  color-scheme: dark;
+  --night:#14213D; --bg:#0D1730; --paper:#FBF8F1; --card:#1A294A; --ink:#FBF8F1; --soft:#C9D3E6; --mint:#8FD9B6;
+  --red:#B83A26; --green:#2A7355; --line:#2E4069;
   --display:'Fredoka','Trebuchet MS',sans-serif; --body:'Nunito Sans',Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.5}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.5}
 h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+:focus-visible{outline:3px solid #F2B6A8;outline-offset:3px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -27,7 +27,7 @@ a{color:inherit}
 <body>
 
 <style>
-.top{background:var(--night);color:var(--paper);padding:40px 0 32px}
+.top{background:var(--night);color:var(--paper);padding:40px 0 32px;border-bottom:1px solid var(--line)}
 .eyebrow{font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#F2B6A8;margin:0 0 8px}
 .top h1{font-size:clamp(36px,6vw,64px);line-height:1.05}
 .top p.lede{font-size:20px;color:#C9D3E6;margin:12px 0 0;max-width:60ch}
@@ -58,7 +58,7 @@ main{padding:36px 0 64px;display:flex;flex-direction:column;gap:44px}
 .step-head .num{font-family:var(--display);font-size:22px;font-weight:600;color:var(--paper);background:var(--red);border-radius:50%;width:40px;height:40px;display:grid;place-items:center;flex:none}
 .step-head h2{font-size:32px}
 .step-head p{margin:0;color:var(--soft)}
-.warm{background:var(--night);color:var(--paper);border-radius:24px;padding:32px;display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.warm{background:var(--night);color:var(--paper);border:1px solid var(--line);border-radius:24px;padding:32px;display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .warm h3{font-size:36px}
 .warm p{margin:8px 0 0;color:#C9D3E6;max-width:48ch}
 .warm-actions{display:flex;gap:12px;flex-wrap:wrap}
@@ -87,23 +87,23 @@ main{padding:36px 0 64px;display:flex;flex-direction:column;gap:44px}
 .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media (max-width:860px){.tiers{grid-template-columns:1fr}}
 .tier{background:var(--card);border:1px solid var(--line);border-top:10px solid var(--green);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px}
-.tier.medium{border-top-color:var(--night)}
+.tier.medium{border-top-color:#C9D3E6}
 .tier.spicy{border-top-color:var(--red)}
 .tier h3{font-size:30px}
 .tier .sub{margin:-10px 0 0;color:var(--soft);font-size:16px}
-.lock{display:none;margin:0;background:#F1ECDF;border-radius:12px;padding:10px 14px;font-weight:700;font-size:16px}
+.lock{display:none;margin:0;background:rgba(251,248,241,.1);border-radius:12px;padding:10px 14px;font-weight:700;font-size:16px}
 .tier.locked .lock{display:block}
 .room{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:8px}
 .room h4{font-family:var(--body);font-size:20px;font-weight:700;margin:0;line-height:1.25}
 .room .meta{margin:0;color:var(--soft);font-size:16px}
 .room-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.play{font-family:var(--display);font-weight:600;font-size:18px;text-decoration:none;background:var(--night);color:var(--paper);border-radius:12px;padding:8px 18px}
-.play:hover{background:#22345E}
+.play{font-family:var(--display);font-weight:600;font-size:18px;text-decoration:none;background:var(--paper);color:var(--night);border-radius:12px;padding:8px 18px}
+.play:hover{background:#FFFFFF}
 .check{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;cursor:pointer}
-.check input{width:22px;height:22px;accent-color:var(--green)}
-.tier.locked .play{background:#C9C3B4;color:#5A5648;pointer-events:none}
+.check input{width:22px;height:22px;accent-color:var(--mint)}
+.tier.locked .play{background:#2E4069;color:#93A3C6;pointer-events:none}
 .tier.locked .check{color:var(--soft);cursor:not-allowed}
-.room.finished h4::after{content:" · finished";color:var(--green);font-weight:700}
+.room.finished h4::after{content:" · finished";color:var(--mint);font-weight:700}
 .tally{margin:18px 0 0;font-weight:700}
 </style>
   <section aria-labelledby="s2">
@@ -144,7 +144,7 @@ main{padding:36px 0 64px;display:flex;flex-direction:column;gap:44px}
 .qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media (max-width:860px){.qs{grid-template-columns:1fr}}
 .q{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
-.q .k{margin:0 0 6px;font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--green)}
+.q .k{margin:0 0 6px;font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--mint)}
 .q h3{font-size:24px}
 .q p.t{margin:8px 0 0;color:var(--soft)}
 .stuck{margin:18px 0 0;font-weight:700}
@@ -157,7 +157,7 @@ main{padding:36px 0 64px;display:flex;flex-direction:column;gap:44px}
 .field.wide{grid-column:span 2}
 .field.full{grid-column:1/-1}
 @media (max-width:860px){.entry{grid-template-columns:1fr}.field.wide{grid-column:auto}}
-.field input,.field select,.field textarea{font:inherit;font-weight:400;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+.field input,.field select,.field textarea{font:inherit;font-weight:400;color:#14213D;background:#FBF8F1;border:2px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
 .field textarea{min-height:76px;resize:vertical}
 .send-row{grid-column:1/-1;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .btn-send{background:var(--green);color:var(--paper);border:0}
@@ -169,7 +169,7 @@ main{padding:36px 0 64px;display:flex;flex-direction:column;gap:44px}
 .ticket .status{color:var(--paper)}
 .no-save .entry{display:none}
 footer{padding:0 0 40px;color:var(--soft);font-size:15px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.reset{font:inherit;font-weight:700;background:none;border:1px solid var(--line);border-radius:10px;padding:6px 12px;color:var(--soft);cursor:pointer}
+.reset{font:inherit;font-weight:700;background:none;border:1px solid #5A6C96;border-radius:10px;padding:6px 12px;color:var(--soft);cursor:pointer}
 </style>
   <section aria-labelledby="s3">
     <div class="step-head"><span class="num">3</span><h2 id="s3">Designer’s notebook</h2><p>Answer these for every room you play.</p></div>
