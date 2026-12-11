@@ -266,7 +266,7 @@ footer{padding:0 0 40px;color:var(--soft);font-size:15px;display:flex;gap:16px;a
   render();
 
   /* Responses go to the teacher's Google Sheet through an Apps Script web app. Paste its URL here. */
-  var ENDPOINT='';
+  var ENDPOINT='https://script.google.com/macros/s/AKfycbzlTH5P214HRerHSZyZkzjnl4455IyCgQwaNaTtt3gAVW9WdvsC4eIyLKEDMDhdV8Oy/exec';
   if(!ENDPOINT){document.body.classList.add('no-save');return;}
 
   var period=document.getElementById('period'),who=document.getElementById('who');
